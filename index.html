@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>My Portfolio - Creative CV Style</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-soft: #111827;
+      --accent: #22c55e;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --card: #020617;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #020617, #020617 40%, #111827);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    header {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 32px 16px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: 0.08em;
+    }
+
+    nav a {
+      margin-left: 16px;
+      font-size: 14px;
+      text-transform: uppercase;
+    }
+
+    .hero {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 16px 48px;
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .hero-text h1 {
+      font-size: 40px;
+      margin-bottom: 8px;
+    }
+
+    .hero-text h2 {
+      font-size: 18px;
+      color: var(--accent);
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .hero-text p {
+      max-width: 520px;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .tag {
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      padding: 4px 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #022c22;
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .hero-photo {
+      display: flex;
+      justify-content: center;
+    }
+
+    .photo-card img {
+      width: 220px;
+      height: 260px;
+      border-radius: 24px;
+      background: radial-gradient(circle at top, #22c55e33, #020617 60%);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto 40px;
+      padding: 0 16px 32px;
+    }
+
+    section {
+      margin-bottom: 40px;
+      padding: 24px 20px;
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 18px;
+      border: 1px solid rgba(30, 64, 175, 0.5);
+      backdrop-filter: blur(12px);
+    }
+
+    section h3 {
+      font-size: 20px;
+      margin-bottom: 16px;
+      border-left: 3px solid var(--accent);
+      padding-left: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .skill-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      font-size: 14px;
+    }
+
+    .pill {
+      background: #020617;
+      border-radius: 999px;
+      padding: 6px 10px;
+      border: 1px solid rgba(30, 64, 175, 0.6);
+      text-align: center;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .project-card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 16px;
+      border: 1px solid rgba(30, 64, 175, 0.5);
+    }
+
+    .project-card h4 {
+      margin-bottom: 4px;
+      font-size: 16px;
+    }
+
+    .project-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .project-card p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .badge {
+      font-size: 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      padding: 2px 8px;
+      color: var(--muted);
+    }
+
+    .timeline {
+      border-left: 2px solid rgba(148, 163, 184, 0.4);
+      padding-left: 16px;
+      margin-top: 4px;
+    }
+
+    .item {
+      margin-bottom: 18px;
+    }
+
+    .item-title {
+      font-weight: 600;
+    }
+
+    .item-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .item ul {
+      margin-left: 18px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .item ul li {
+      margin-bottom: 3px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 18px;
+    }
+
+    form {
+      display: grid;
+      gap: 10px;
+      font-size: 14px;
+    }
+
+    input, textarea {
+      background: #020617;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      padding: 8px 10px;
+      color: var(--text);
+    }
+
+    textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      padding-bottom: 24px;
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+      .hero-photo {
+        order: -1;
+      }
+      .two-col,
+      .projects-grid,
+      .skill-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">KARTHIKEYAN G</div>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-text">
+      <h2>ZOHO CRM • JAVA • SQL</h2>
+      <h1>Zoho CRM & Backend Developer</h1>
+      <p>
+        5+ years building CRM customizations, integrations, and data workflows
+        using Zoho, Java, and SQL. Focused on automating sales processes and
+        delivering clean, reliable data for business decisions.
+      </p>
+      <div class="hero-tags">
+        <span class="tag">Zoho CRM / Deluge</span>
+        <span class="tag">Java • JDBC • REST</span>
+        <span class="tag">Oracle / SQL / PL/SQL</span>
+        <span class="tag">Power BI Reporting</span>
+      </div>
+      <div class="hero-actions">
+        <a href="#contact"><button class="btn-primary">Hire Me</button></a>
+        <a href="#projects"><button class="btn-outline">View Projects</button></a>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <div class="photo-card">
+        <img src="profile.jpg" alt="My profile photo" />
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section id="about">
+      <h3>About</h3>
+      <div class="two-col">
+        <p class="muted">
+          CRM-focused developer from Tamil Nadu, experienced in implementing and
+          customizing Zoho CRM for SME clients. Comfortable across the full
+          flow: requirement gathering, solution design, Deluge scripting,
+          integrations, and reporting.
+        </p>
+        <p class="muted">
+          Outside work, enjoys learning advanced SQL, data engineering concepts,
+          and building dashboards. Open to roles as Zoho CRM Developer, Backend
+          Developer, or Data Engineer where CRM and data meet.
+        </p>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h3>Skills</h3>
+      <div class="skill-grid">
+        <div class="pill">Zoho CRM • Deluge</div>
+        <div class="pill">Zoho Creator & Flow</div>
+        <div class="pill">Java • JDBC • Servlets</div>
+        <div class="pill">SQL • PL/SQL • Oracle</div>
+        <div class="pill">REST APIs & JSON</div>
+        <div class="pill">Power BI Dashboards</div>
+        <div class="pill">Git & IntelliJ IDEA</div>
+        <div class="pill">Workflow Automation</div>
+        <div class="pill">Requirement Gathering</div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h3>Projects</h3>
+      <div class="projects-grid">
+        <div class="project-card">
+          <h4>Lead Assignment & Email Automation</h4>
+          <div class="project-meta">Zoho CRM • Deluge • Workflow Rules</div>
+          <p>
+            Implemented automatic lead assignment and follow-up email workflows
+            based on territory, source and lead score, reducing manual effort
+            and response time.
+          </p>
+          <div class="badge-row">
+            <span class="badge">Lead Scoring</span>
+            <span class="badge">Round-Robin</span>
+            <span class="badge">Email Templates</span>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <h4>Sales Analytics Dashboard</h4>
+          <div class="project-meta">Oracle • SQL • Power BI</div>
+          <p>
+            Built a Power BI dashboard on top of Oracle to visualize pipeline,
+            conversions and month-on-month revenue for management.
+          </p>
+          <div class="badge-row">
+            <span class="badge">Complex SQL</span>
+            <span class="badge">DAX Measures</span>
+            <span class="badge">Drill-down Reports</span>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <h4>Registration Form to MySQL</h4>
+          <div class="project-meta">Java • Servlet • JDBC</div>
+          <p>
+            Created a complete workflow from HTML form to MySQL database using
+            Servlets and JDBC, including validation and error handling.
+          </p>
+          <div class="badge-row">
+            <span class="badge">MVC Structure</span>
+            <span class="badge">Data Validation</span>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <h4>Custom CRM Module for Support</h4>
+          <div class="project-meta">Zoho CRM • Custom Modules</div>
+          <p>
+            Designed a support ticket module with SLAs, escalations and reports
+            integrated with the main CRM pipeline.
+          </p>
+          <div class="badge-row">
+            <span class="badge">Custom Layouts</span>
+            <span class="badge">SLA Automation</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <h3>Experience & Education</h3>
+      <div class="two-col">
+        <div>
+          <h4>Experience</h4>
+          <div class="timeline">
+            <div class="item">
+              <div class="item-title">Zoho CRM / Software Developer</div>
+              <div class="item-meta">Company Name • 2020 – Present • Tamil Nadu</div>
+              <ul>
+                <li>Implemented Zoho CRM customizations, workflows and Deluge scripts for multiple clients.</li>
+                <li>Integrated CRM with external systems using APIs and scheduled functions.</li>
+                <li>Created reports and dashboards for sales and support teams.</li>
+              </ul>
+            </div>
+            <div class="item">
+              <div class="item-title">Software Developer</div>
+              <div class="item-meta">Previous Company • 2018 – 2020</div>
+              <ul>
+                <li>Built Java-based backend components and SQL queries for internal tools.</li>
+                <li>Collaborated with QA to improve quality and coverage.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h4>Education & Certifications</h4>
+          <div class="timeline">
+            <div class="item">
+              <div class="item-title">B.Tech / B.Sc in Computer Science (or similar)</div>
+              <div class="item-meta">College Name • Year of Passing</div>
+            </div>
+            <div class="item">
+              <div class="item-title">Zoho / CRM / SQL Certifications</div>
+              <div class="item-meta">List your main certifications here</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h3>Contact</h3>
+      <div class="contact-grid">
+        <form>
+          <label for="name">Name</label>
+          <input id="name" type="text" placeholder="Your name" />
+
+          <label for="email">Email</label>
+          <input id="email" type="email" placeholder="your@email.com" />
+
+          <label for="message">Message</label>
+          <textarea id="message" placeholder="Tell me about your project..."></textarea>
+
+          <button type="submit" class="btn-primary">Send Message</button>
+        </form>
+        <div class="muted">
+          <p><strong>Email:</strong> yourmail@example.com</p>
+          <p><strong>Phone:</strong> +91-XXXXXXXXXX</p>
+          <p><strong>Location:</strong> Tamil Nadu, India</p>
+          <p><strong>LinkedIn:</strong> linkedin.com/in/yourprofile</p>
+          <p><strong>GitHub:</strong> github.com/yourusername</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2025 Your Name. All rights reserved.
+  </footer>
+</body>
+</html>
